@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fourreel_camera</name>
+  <version>0.0.1</version>
+  <description>ROS 2 interface to the 4reel stereo camera HTTP API.</description>
+  <maintainer email="ecarrasc@users.noreply.github.com">ecarrasc</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+</package>
