@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Edgar Carrasco
+// SPDX-License-Identifier: MIT
+
 #include "fourreel_camera/image_codec.hpp"
 
 #include <cmath>

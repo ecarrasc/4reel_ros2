@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Edgar Carrasco
+// SPDX-License-Identifier: MIT
+
 #include "fourreel_camera/http_client.hpp"
 
 #include <cstring>

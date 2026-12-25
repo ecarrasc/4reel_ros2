@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Edgar Carrasco
+# SPDX-License-Identifier: MIT
+
 cmake_minimum_required(VERSION 3.8)
 project(fourreel_camera)
 
@@ -53,5 +56,6 @@ target_link_libraries(fourreel_yolo fourreel_yolo_node)
 
 install(TARGETS fourreel_cam fourreel_yolo DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+install(FILES LICENSE README.md DESTINATION share/${PROJECT_NAME})
 
 ament_package()

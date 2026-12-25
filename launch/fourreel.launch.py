@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Edgar Carrasco
+# SPDX-License-Identifier: MIT
+
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration

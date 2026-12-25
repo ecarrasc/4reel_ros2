@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Edgar Carrasco
+// SPDX-License-Identifier: MIT
+
 #include "fourreel_camera/yolo_node.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include <curl/curl.h>

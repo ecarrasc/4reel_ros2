@@ -121,3 +121,7 @@ Status uses `GET /api/status`. Start and stop use form-encoded
 - **No detections** — Check the status flags and `ros2 topic echo /yolo/detections`.
   HTTP 204 means no analyzed frame is available. An empty array means the
   analyzed frame had no detections.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
