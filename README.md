@@ -56,6 +56,27 @@ ros2 run fourreel_camera fourreel_yolo --ros-args \
 The camera must be capturing before detections become available. A `204`
 response means that no analyzed frame is ready yet.
 
+## Launch both nodes
+
+```bash
+ros2 launch fourreel_camera fourreel.launch.py
+```
+
+The launch arguments can override the camera address and rates:
+
+```bash
+ros2 launch fourreel_camera fourreel.launch.py \
+  camera_url:=http://192.168.77.1 \
+  publish_rate:=5.0 \
+  poll_rate:=5.0
+```
+
+Launching does not start camera capture automatically. Start it explicitly:
+
+```bash
+ros2 service call /fourreel_cam/start std_srvs/srv/Trigger "{}"
+```
+
 ## Build
 
 From a sourced ROS 2 workspace:
