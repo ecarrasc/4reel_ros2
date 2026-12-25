@@ -14,7 +14,7 @@
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
   <depend>vision_msgs</depend>
-  <depend>OpenCV</depend>
+  <depend>libopencv-dev</depend>
   <depend>std_msgs</depend>
   <depend>std_srvs</depend>
   <depend>libcurl</depend>
