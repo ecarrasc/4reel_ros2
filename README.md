@@ -35,6 +35,27 @@ ros2 service call /fourreel_cam/status fourreel_camera/srv/GetCameraStatus "{}"
 
 POST requests include the required `X-4reel-control: 1` header.
 
+## `fourreel_yolo`
+
+The YOLO node independently polls the camera's detection endpoint and
+publishes:
+
+```text
+/yolo/detections  vision_msgs/msg/Detection2DArray
+/yolo/left/image_annotated   sensor_msgs/msg/Image, bgr8
+/yolo/right/image_annotated  sensor_msgs/msg/Image, bgr8
+```
+
+Run it with:
+
+```bash
+ros2 run fourreel_camera fourreel_yolo --ros-args \
+  -p camera_url:=http://192.168.77.1
+```
+
+The camera must be capturing before detections become available. A `204`
+response means that no analyzed frame is ready yet.
+
 ## Build
 
 From a sourced ROS 2 workspace:

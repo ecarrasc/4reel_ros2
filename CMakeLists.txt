@@ -10,6 +10,8 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(vision_msgs REQUIRED)
+find_package(OpenCV REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(CURL REQUIRED)
@@ -26,7 +28,15 @@ target_link_libraries(fourreel_cam CURL::libcurl)
 rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} "rosidl_typesupport_cpp")
 target_link_libraries(fourreel_cam "${cpp_typesupport_target}")
 
+add_executable(fourreel_yolo src/fourreel_yolo.cpp)
+ament_target_dependencies(fourreel_yolo rclcpp vision_msgs sensor_msgs)
+target_include_directories(fourreel_yolo PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(fourreel_yolo CURL::libcurl ${OpenCV_LIBRARIES})
+
 install(TARGETS fourreel_cam
+  DESTINATION lib/${PROJECT_NAME}
+)
+install(TARGETS fourreel_yolo
   DESTINATION lib/${PROJECT_NAME}
 )
 
