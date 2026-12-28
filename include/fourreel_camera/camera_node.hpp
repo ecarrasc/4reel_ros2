@@ -31,12 +31,18 @@ private:
 
   void publish_images();
   void publish_mono_image(const HttpClient &client, const rclcpp::Time &stamp,
-                          const std::string &path, const ImagePublisher &publisher);
+                          const std::string &path, const ImagePublisher &raw_publisher,
+                          const ImagePublisher &manual_publisher,
+                          const ImagePublisher &opencv_publisher);
   void publish_depth_image(const HttpClient &client, const rclcpp::Time &stamp);
   void publish_color_depth_image(const HttpClient &client, const rclcpp::Time &stamp);
 
   ImagePublisher left_image_publisher_;
   ImagePublisher right_image_publisher_;
+  ImagePublisher left_corrected_image_publisher_;
+  ImagePublisher right_corrected_image_publisher_;
+  ImagePublisher left_opencv_image_publisher_;
+  ImagePublisher right_opencv_image_publisher_;
   ImagePublisher depth_image_publisher_;
   ImagePublisher depth_color_image_publisher_;
   rclcpp::Service<Trigger>::SharedPtr start_service_;

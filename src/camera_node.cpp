@@ -44,6 +44,14 @@ CameraNode::CameraNode() : Node("fourreel_cam")
   declare_parameter("publish_rate", 5.0);
   left_image_publisher_ = create_publisher<sensor_msgs::msg::Image>("left/image_raw", 10);
   right_image_publisher_ = create_publisher<sensor_msgs::msg::Image>("right/image_raw", 10);
+  left_corrected_image_publisher_ =
+      create_publisher<sensor_msgs::msg::Image>("left/image_corrected", 10);
+  right_corrected_image_publisher_ =
+      create_publisher<sensor_msgs::msg::Image>("right/image_corrected", 10);
+  left_opencv_image_publisher_ =
+      create_publisher<sensor_msgs::msg::Image>("left/image_opencv", 10);
+  right_opencv_image_publisher_ =
+      create_publisher<sensor_msgs::msg::Image>("right/image_opencv", 10);
   depth_image_publisher_ = create_publisher<sensor_msgs::msg::Image>("depth/image_raw", 10);
   depth_color_image_publisher_ =
       create_publisher<sensor_msgs::msg::Image>("depth/image_color", 10);
@@ -98,21 +106,48 @@ void CameraNode::publish_images()
   const HttpClient client(get_parameter("camera_url").as_string());
   // The timestamp identifies the polling cycle. Each image has its own HTTP request.
   const auto stamp = now();
-  publish_mono_image(client, stamp, "/api/left.bmp", left_image_publisher_);
-  publish_mono_image(client, stamp, "/api/right.bmp", right_image_publisher_);
+  publish_mono_image(client, stamp, "/api/left.bmp", left_image_publisher_,
+                     left_corrected_image_publisher_, left_opencv_image_publisher_);
+  publish_mono_image(client, stamp, "/api/right.bmp", right_image_publisher_,
+                     right_corrected_image_publisher_, right_opencv_image_publisher_);
   publish_depth_image(client, stamp);
   publish_color_depth_image(client, stamp);
 }
 
 void CameraNode::publish_mono_image(const HttpClient &client, const rclcpp::Time &stamp,
-                                    const std::string &path, const ImagePublisher &publisher)
+                                    const std::string &path,
+                                    const ImagePublisher &raw_publisher,
+                                    const ImagePublisher &manual_publisher,
+                                    const ImagePublisher &opencv_publisher)
 {
   const auto http_response = client.get(path);
-  Image image;
-  if (http_response.status_code == 200 && decode_mono_bmp(http_response.body, image)) {
-    image.header.stamp = stamp;
-    image.header.frame_id = path;
-    publisher->publish(image);
+  if (http_response.status_code != 200) {
+    return;
+  }
+
+  Image raw_image;
+  if (decode_mono_bmp(http_response.body, raw_image)) {
+    raw_image.header.stamp = stamp;
+    raw_image.header.frame_id = path;
+    raw_publisher->publish(raw_image);
+  }
+
+  if (manual_publisher->get_subscription_count() > 0) {
+    Image corrected_image;
+    if (decode_corrected_mono_bmp(http_response.body, corrected_image)) {
+      corrected_image.header.stamp = stamp;
+      corrected_image.header.frame_id = path;
+      manual_publisher->publish(corrected_image);
+    }
+  }
+
+  if (opencv_publisher->get_subscription_count() > 0) {
+    Image opencv_image;
+    if (decode_opencv_mono_bmp(http_response.body, opencv_image)) {
+      opencv_image.header.stamp = stamp;
+      opencv_image.header.frame_id = path;
+      opencv_publisher->publish(opencv_image);
+    }
   }
 }
 

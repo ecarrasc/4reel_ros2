@@ -71,6 +71,10 @@ current RKOS configuration. BMP and PGM dimensions come from their headers.
 |---|---|---|
 | `/api/left.bmp` | `/left/image_raw` | 224 × 140 mono8 |
 | `/api/right.bmp` | `/right/image_raw` | 224 × 140 mono8 |
+| Left BMP palette | `/left/image_corrected` | 224 × 140 mono8, display corrected |
+| Right BMP palette | `/right/image_corrected` | 224 × 140 mono8, display corrected |
+| OpenCV BMP decode | `/left/image_opencv` | 224 × 140 mono8 |
+| OpenCV BMP decode | `/right/image_opencv` | 224 × 140 mono8 |
 | `/api/depth.pgm` | `/depth/image_raw` | 224 × 140 16UC1, millimetres, zero invalid |
 | `/api/depth.bmp` | `/depth/image_color` | 224 × 140 bgr8 preview |
 | `/api/detections` | `/yolo/detections` | vision_msgs/msg/Detection2DArray |
@@ -88,6 +92,15 @@ latest images. The right overlay lacks stereo disparity correction and can
 be offset. Separate HTTP requests can return different frames, even when
 the node assigns the same polling timestamp. Check alignment and timing
 before using boxes to measure object depth.
+
+The raw image topics contain the BMP pixel indices. The corrected topics use
+the grayscale palette embedded in those same BMP responses. RKOS uses this
+palette to remove the sensor black level and brighten midtones. Both image
+variants are `mono8`. The corrected images are generated only while a
+subscriber is connected, and require no extra HTTP requests. The YOLO
+The OpenCV topics decode the same BMP response with `cv::imdecode()`, allowing
+students to compare the library result with the manual palette conversion.
+The YOLO overlays continue to use the raw image topics.
 
 Status uses `GET /api/status`. Start and stop use form-encoded
 `POST /api/capture` with `X-4reel-control: 1` and either

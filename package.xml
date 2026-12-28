@@ -3,7 +3,7 @@
   <name>fourreel_camera</name>
   <version>0.1.0</version>
   <description>ROS 2 interface to the 4reel stereo camera HTTP API.</description>
-  <maintainer email="ecarrasc@users.noreply.github.com">ecarrasc</maintainer>
+  <maintainer email="ecarrasc@users.noreply.github.com">Edgar Carrasco</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

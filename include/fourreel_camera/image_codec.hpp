@@ -12,6 +12,10 @@ namespace fourreel_camera
 {
 
 bool decode_mono_bmp(const std::vector<std::uint8_t> &bytes, sensor_msgs::msg::Image &image);
+bool decode_corrected_mono_bmp(const std::vector<std::uint8_t> &bytes,
+                               sensor_msgs::msg::Image &image);
+bool decode_opencv_mono_bmp(const std::vector<std::uint8_t> &bytes,
+                            sensor_msgs::msg::Image &image);
 bool decode_color_bmp(const std::vector<std::uint8_t> &bytes, sensor_msgs::msg::Image &image);
 bool decode_depth_pgm(const std::vector<std::uint8_t> &bytes, sensor_msgs::msg::Image &image);
 

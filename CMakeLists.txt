@@ -35,7 +35,8 @@ add_library(fourreel_common STATIC
 )
 target_include_directories(fourreel_common PUBLIC include)
 ament_target_dependencies(fourreel_common sensor_msgs)
-target_link_libraries(fourreel_common CURL::libcurl)
+target_include_directories(fourreel_common PUBLIC ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(fourreel_common CURL::libcurl ${OpenCV_LIBRARIES})
 
 # Node libraries can be linked into tests without bringing in main().
 add_library(fourreel_camera_node STATIC src/camera_node.cpp)

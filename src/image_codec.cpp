@@ -7,6 +7,8 @@
 #include <cstring>
 #include <string>
 
+#include <opencv2/imgcodecs.hpp>
+
 namespace fourreel_camera
 {
 namespace
@@ -92,6 +94,56 @@ bool decode_color_bmp(const std::vector<std::uint8_t> &bytes, sensor_msgs::msg::
       image.data[destination + 2] = bytes[palette + 2];
     }
   }
+  return true;
+}
+
+bool decode_corrected_mono_bmp(const std::vector<std::uint8_t> &bytes,
+                               sensor_msgs::msg::Image &image)
+{
+  std::uint32_t offset;
+  int32_t width;
+  int32_t height;
+  size_t stride;
+  if (bytes.size() < 1078 || !bmp_header(bytes, offset, width, height, stride) ||
+      offset < 1078) {
+    return false;
+  }
+
+  // RKOS stores its display correction in the grayscale BMP palette.
+  // Apply that palette to each index while keeping a mono8 ROS image.
+  const auto image_height = static_cast<std::uint32_t>(std::abs(height));
+  image.width = width;
+  image.height = image_height;
+  image.encoding = "mono8";
+  image.is_bigendian = false;
+  image.step = width;
+  image.data.resize(static_cast<size_t>(width) * image_height);
+
+  for (std::uint32_t y = 0; y < image_height; ++y) {
+    const auto source_row = height > 0 ? image_height - 1 - y : y;
+    for (int32_t x = 0; x < width; ++x) {
+      const auto index = bytes[offset + source_row * stride + x];
+      image.data[static_cast<size_t>(y) * width + x] = bytes[54 + 4 * index];
+    }
+  }
+  return true;
+}
+
+bool decode_opencv_mono_bmp(const std::vector<std::uint8_t> &bytes,
+                            sensor_msgs::msg::Image &image)
+{
+  // OpenCV reads the indexed BMP and applies its grayscale palette.
+  const cv::Mat decoded = cv::imdecode(bytes, cv::IMREAD_GRAYSCALE);
+  if (decoded.empty() || decoded.type() != CV_8UC1) {
+    return false;
+  }
+
+  image.width = decoded.cols;
+  image.height = decoded.rows;
+  image.encoding = "mono8";
+  image.is_bigendian = false;
+  image.step = decoded.step;
+  image.data.assign(decoded.data, decoded.data + decoded.total());
   return true;
 }
 
